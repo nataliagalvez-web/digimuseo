@@ -15,7 +15,7 @@
       --text-muted: #4a4a4a;
     }
 
-- {
+    * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -120,16 +120,17 @@
       left: 42.5%;
     }
 
+    /* AJUSTES EN EL COLLAGE PARA ALARGAR HORIZONTALMENTE */
     .editorial-collage {
       position: absolute;
-      top: 53%;
-      left: 5%;
-      width: 90%;
-      aspect-ratio: 1.42 / 1;
+      top: 54%;
+      left: 2.5%;
+      width: 95%;
+      aspect-ratio: 1.65 / 1;
       z-index: 2;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: clamp(20px, 4vw, 45px);
+      grid-template-columns: 1.25fr 1fr; /* Columna izquierda más ancha */
+      gap: clamp(16px, 3vw, 35px);
     }
 
     .editorial-collage img {
@@ -139,6 +140,7 @@
       display: block;
       background-color: #d6d1c6;
     }
+
     .col-izquierda {
       width: 100%;
       height: 100%;
@@ -148,13 +150,13 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: 6% 4% 4% 4%;
+      padding: 4% 0;
       gap: clamp(10px, 1.8vw, 20px);
     }
 
     .fila-superior {
       display: grid;
-      grid-template-columns: 0.78fr 1fr;
+      grid-template-columns: 1.3fr 0.8fr; /* Fotografía superior izquierda más alargada */
       align-items: end;
       gap: clamp(10px, 1.5vw, 18px);
       height: 54%;
@@ -169,7 +171,7 @@
     }
 
     .fila-inferior {
-      width: 82%;
+      width: 100%; /* Fotografía inferior alargada al máximo de su columna */
       height: 36%;
     }
 
@@ -200,7 +202,6 @@
 </head>
 <body>
 
-
   <main class="infographic-canvas">
 
     <svg class="graphic-layer" viewBox="0 0 1000 1550" xmlns="http://www.w3.org/2000/svg">
@@ -215,11 +216,8 @@
         L 233 1550
       " fill="none" stroke="var(--line-green)" stroke-width="2.6" />
 
-
       <circle cx="372" cy="270" r="79" fill="var(--circle-red)" />
-
       <circle cx="647" cy="454" r="86" fill="var(--circle-red)" />
-
       <circle cx="318" cy="635" r="76" fill="var(--circle-red)" />
     </svg>
 
@@ -244,7 +242,7 @@
       <div class="step-content">
         <h2>Recorrido Espacial</h2>
         <p>
-          El espacio virtual combina paredes curvas en espiral con obras suspendidas desde el techo y piezas centrales modeladas en 3D. Esta distribución guía de forma orgánica al espectador por distintas salas temáticas, logrando una exploración fluida y envolvente
+          El espacio virtual combina paredes curvas en espiral con obras suspendidas desde el techo y piezas centrales modeladas en 3D. Esta distribución guía de forma orgánica al espectador por distintas salas temáticas, logrando una exploración fluida y envolvente.
         </p>
       </div>
     </section>
