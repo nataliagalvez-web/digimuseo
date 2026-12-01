@@ -10,7 +10,7 @@
     :root {
       --bg-color: #efece4;
       --circle-red: #c32222;
-      --line-green: #4f1313; /* Color guinda aplicado a la línea */
+      --line-green: #4f1313; 
       --text-dark: #1a1a1a;
       --text-muted: #4a4a4a;
     }
@@ -120,9 +120,6 @@
       left: 42.5%;
     }
 
-    /* =========================================
-       NUEVO ACOMODO EDITORIAL (4 FOTOGRAFÍAS)
-       ========================================= */
     .editorial-collage {
       position: absolute;
       top: 53%;
@@ -142,14 +139,11 @@
       display: block;
       background-color: #d6d1c6;
     }
-
-    /* Columna Izquierda: 1 fotografía vertical grande */
     .col-izquierda {
       width: 100%;
       height: 100%;
     }
 
-    /* Columna Derecha: Composición asimétrica de 3 fotografías */
     .col-derecha {
       display: flex;
       flex-direction: column;
@@ -158,7 +152,6 @@
       gap: clamp(10px, 1.8vw, 20px);
     }
 
-    /* Fila superior derecha: 2 verticales escalonadas */
     .fila-superior {
       display: grid;
       grid-template-columns: 0.78fr 1fr;
@@ -168,22 +161,18 @@
     }
 
     .foto-2 {
-      height: 76%; /* Más corta y desplazada hacia abajo */
+      height: 76%; 
     }
 
     .foto-3 {
-      height: 100%; /* Más alta */
+      height: 100%;
     }
 
-    /* Fila inferior derecha: 1 horizontal */
     .fila-inferior {
       width: 82%;
       height: 36%;
     }
 
-    /* =========================================
-       LISTA DE 3 INTEGRANTES EN UNA LÍNEA
-       ========================================= */
     .lista-integrantes {
       position: absolute;
       bottom: 2%;
@@ -211,12 +200,10 @@
 </head>
 <body>
 
-  <!-- Contenedor principal -->
+
   <main class="infographic-canvas">
 
-    <!-- Gráficos vectoriales de fondo (Línea curva hasta abajo y 3 círculos rojos) -->
     <svg class="graphic-layer" viewBox="0 0 1000 1550" xmlns="http://www.w3.org/2000/svg">
-      <!-- Línea continua conectada a la variable --line-green (#4f1313) -->
       <path d="
         M 284 0
         L 284 270
@@ -228,23 +215,19 @@
         L 233 1550
       " fill="none" stroke="var(--line-green)" stroke-width="2.6" />
 
-      <!-- Círculo 01 (Arriba Izquierda) -->
+
       <circle cx="372" cy="270" r="79" fill="var(--circle-red)" />
 
-      <!-- Círculo 02 (Medio Derecha) -->
       <circle cx="647" cy="454" r="86" fill="var(--circle-red)" />
 
-      <!-- Círculo 03 (Abajo Izquierda) -->
       <circle cx="318" cy="635" r="76" fill="var(--circle-red)" />
     </svg>
 
-    <!-- TÍTULO PRINCIPAL -->
     <header class="header">
       <h1>Museo Virtual</h1>
       <p>HEMMA</p>
     </header>
 
-    <!-- PASO 01 -->
     <section class="step step-1">
       <div class="step-number">01</div>
       <div class="step-content">
@@ -259,9 +242,9 @@
     <section class="step step-2">
       <div class="step-number">02</div>
       <div class="step-content">
-        <h2>Segundo texto</h2>
+        <h2>Recorrido Espacial</h2>
         <p>
-          No se que poner .....
+          El espacio virtual combina paredes curvas en espiral con obras suspendidas desde el techo y piezas centrales modeladas en 3D. Esta distribución guía de forma orgánica al espectador por distintas salas temáticas, logrando una exploración fluida y envolvente
         </p>
       </div>
     </section>
