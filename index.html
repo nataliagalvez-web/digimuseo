@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Museo Virtual</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+
+    :root {
+      --bg-color: #efece4;
+      --circle-red: #c32222;
+      --line-green: #4f1313; /* Color guinda aplicado a la línea */
+      --text-dark: #1a1a1a;
+      --text-muted: #4a4a4a;
+    }
+
+- {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #ffffff;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-dark);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .infographic-canvas {
+      position: relative;
+      width: 100%;
+      max-width: 1000px;
+      aspect-ratio: 1000 / 1550;
+      background-color: var(--bg-color);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+    }
+
+    .graphic-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .header {
+      position: absolute;
+      top: 7.1%;
+      left: 50.5%;
+      width: 40%;
+      z-index: 2;
+    }
+
+    .header h1 {
+      font-size: clamp(1.2rem, 2.4vw, 1.65rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .header p {
+      font-size: clamp(0.65rem, 1.25vw, 0.92rem);
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-top: 4px;
+      color: var(--text-dark);
+    }
+
+    .step {
+      position: absolute;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      width: 25%;
+      z-index: 2;
+    }
+
+    .step-number {
+      font-size: clamp(1rem, 1.8vw, 1.3rem);
+      font-weight: 800;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .step-content h2 {
+      font-size: clamp(0.65rem, 1.05vw, 0.8rem);
+      font-weight: 700;
+      margin-bottom: 6px;
+      line-height: 1.2;
+    }
+
+    .step-content p {
+      font-size: clamp(0.45rem, 0.68vw, 0.54rem);
+      line-height: 1.45;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .step-1 {
+      top: 15.16%;
+      left: 47.8%;
+    }
+
+    .step-2 {
+      top: 27.1%;
+      left: 28.5%;
+    }
+
+    .step-3 {
+      top: 38.39%;
+      left: 42.5%;
+    }
+
+    /* =========================================
+       NUEVO ACOMODO EDITORIAL (4 FOTOGRAFÍAS)
+       ========================================= */
+    .editorial-collage {
+      position: absolute;
+      top: 53%;
+      left: 5%;
+      width: 90%;
+      aspect-ratio: 1.42 / 1;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(20px, 4vw, 45px);
+    }
+
+    .editorial-collage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      background-color: #d6d1c6;
+    }
+
+    /* Columna Izquierda: 1 fotografía vertical grande */
+    .col-izquierda {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Columna Derecha: Composición asimétrica de 3 fotografías */
+    .col-derecha {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 6% 4% 4% 4%;
+      gap: clamp(10px, 1.8vw, 20px);
+    }
+
+    /* Fila superior derecha: 2 verticales escalonadas */
+    .fila-superior {
+      display: grid;
+      grid-template-columns: 0.78fr 1fr;
+      align-items: end;
+      gap: clamp(10px, 1.5vw, 18px);
+      height: 54%;
+    }
+
+    .foto-2 {
+      height: 76%; /* Más corta y desplazada hacia abajo */
+    }
+
+    .foto-3 {
+      height: 100%; /* Más alta */
+    }
+
+    /* Fila inferior derecha: 1 horizontal */
+    .fila-inferior {
+      width: 82%;
+      height: 36%;
+    }
+
+    /* =========================================
+       LISTA DE 3 INTEGRANTES EN UNA LÍNEA
+       ========================================= */
+    .lista-integrantes {
+      position: absolute;
+      bottom: 2%;
+      left: 0;
+      width: 100%;
+      z-index: 2;
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: clamp(12px, 2vw, 24px);
+      font-size: clamp(0.55rem, 0.9vw, 0.75rem);
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-dark);
+    }
+
+    .lista-integrantes li:not(:last-child)::after {
+      content: "•";
+      margin-left: clamp(12px, 2vw, 24px);
+      color: var(--line-green);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Contenedor principal -->
+  <main class="infographic-canvas">
+
+    <!-- Gráficos vectoriales de fondo (Línea curva hasta abajo y 3 círculos rojos) -->
+    <svg class="graphic-layer" viewBox="0 0 1000 1550" xmlns="http://www.w3.org/2000/svg">
+      <!-- Línea continua conectada a la variable --line-green (#4f1313) -->
+      <path d="
+        M 284 0
+        L 284 270
+        A 88 88 0 0 0 372 358
+        L 647 358
+        A 96 96 0 0 1 647 550
+        L 318 550
+        A 85 85 0 0 0 233 635
+        L 233 1550
+      " fill="none" stroke="var(--line-green)" stroke-width="2.6" />
+
+      <!-- Círculo 01 (Arriba Izquierda) -->
+      <circle cx="372" cy="270" r="79" fill="var(--circle-red)" />
+
+      <!-- Círculo 02 (Medio Derecha) -->
+      <circle cx="647" cy="454" r="86" fill="var(--circle-red)" />
+
+      <!-- Círculo 03 (Abajo Izquierda) -->
+      <circle cx="318" cy="635" r="76" fill="var(--circle-red)" />
+    </svg>
+
+    <!-- TÍTULO PRINCIPAL -->
+    <header class="header">
+      <h1>Museo Virtual</h1>
+      <p>HEMMA</p>
+    </header>
+
+    <!-- PASO 01 -->
+    <section class="step step-1">
+      <div class="step-number">01</div>
+      <div class="step-content">
+        <h2>Concepto</h2>
+        <p>
+          Museo inmersivo que explora la sangre como símbolo de vida, identidad y emociones humanas. Mediante espacios tridimensionales e instalaciones interactivas, el visitante experimenta diferentes interpretaciones, desde su función biológica hasta su representación artística y cultural.
+        </p>
+      </div>
+    </section>
+
+    <!-- PASO 02 -->
+    <section class="step step-2">
+      <div class="step-number">02</div>
+      <div class="step-content">
+        <h2>Segundo texto</h2>
+        <p>
+          No se que poner .....
+        </p>
+      </div>
+    </section>
+
+    <!-- PASO 03 -->
+    <section class="step step-3">
+      <div class="step-number">03</div>
+      <div class="step-content">
+        <h2>Tecnologías Utilizadas</h2>
+        <p>
+          Desarrollado en Unity 3D, iluminación ambiental, texturas y elementos interactivos para construir un espacio virtual inmersivo.
+        </p>
+      </div>
+    </section>
+
+    <!-- COLLAGE EDITORIAL (4 FOTOGRAFÍAS) -->
+    <section class="editorial-collage">
+      <!-- Fotografía grande izquierda -->
+      <div class="col-izquierda">
+        <img src="mood.jpeg" alt="Fotografía principal izquierda" class="foto-1">
+      </div>
+
+      <!-- Grupo de 3 fotografías derecha -->
+      <div class="col-derecha">
+        <div class="fila-superior">
+          <img src="Sketch.jpeg" alt="Fotografía superior izquierda" class="foto-2">
+          <img src="mood.jpeg" alt="Fotografía superior derecha" class="foto-3">
+        </div>
+        <div class="fila-inferior">
+          <img src="Sketch.jpeg" alt="Fotografía inferior horizontal" class="foto-4">
+        </div>
+      </div>
+    </section>
+
+    <!-- LISTA DE INTEGRANTES -->
+    <ul class="lista-integrantes">
+      <li>Anarael Aceves</li>
+      <li>Natalia Galvez</li>
+      <li>Wanlin Hu</li>
+    </ul>
+
+  </main>
+
+</body>
+</html>
