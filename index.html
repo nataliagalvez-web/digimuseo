@@ -129,7 +129,7 @@
       aspect-ratio: 1.65 / 1;
       z-index: 2;
       display: grid;
-      grid-template-columns: 1.25fr 1fr; /* Columna izquierda más ancha */
+      grid-template-columns: 1.25fr 1fr;
       gap: clamp(16px, 3vw, 35px);
     }
 
@@ -156,7 +156,7 @@
 
     .fila-superior {
       display: grid;
-      grid-template-columns: 1.3fr 0.8fr; /* Fotografía superior izquierda más alargada */
+      grid-template-columns: 1.3fr 0.8fr;
       align-items: end;
       gap: clamp(10px, 1.5vw, 18px);
       height: 54%;
@@ -171,8 +171,38 @@
     }
 
     .fila-inferior {
-      width: 100%; /* Fotografía inferior alargada al máximo de su columna */
+      width: 100%;
       height: 36%;
+    }
+
+    /* ESTILO DEL BOTÓN INTEGRADO A LA ESTÉTICA */
+    .cta-container {
+      position: absolute;
+      bottom: 4.8%;
+      left: 0;
+      width: 100%;
+      z-index: 3;
+      display: flex;
+      justify-content: center;
+    }
+
+    .btn-museo {
+      background-color: var(--circle-red);
+      color: var(--bg-color);
+      text-decoration: none;
+      font-size: clamp(0.6rem, 1vw, 0.82rem);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: clamp(8px, 1.2vw, 12px) clamp(18px, 2.6vw, 28px);
+      border-radius: 999px;
+      border: 1.5px solid var(--line-green);
+      transition: background-color 0.25s ease, transform 0.2s ease;
+    }
+
+    .btn-museo:hover {
+      background-color: var(--line-green);
+      transform: translateY(-2px);
     }
 
     .lista-integrantes {
@@ -258,26 +288,30 @@
       </div>
     </section>
 
-
-    
     <section class="editorial-collage">
-      
-  <!-- Fotografía grande izquierda -->
-  <div class="col-izquierda">
-    <img src="fotos/evidencia.jpeg" alt="Fotografía principal izquierda" class="foto-1">
-  </div>
+      <!-- Fotografía grande izquierda -->
+      <div class="col-izquierda">
+        <img src="fotos/evidencia.jpeg" alt="Fotografía principal izquierda" class="foto-1">
+      </div>
 
-  <!-- Grupo de 3 fotografías derecha -->
-  <div class="col-derecha">
-    <div class="fila-superior">
-      <img src="fotos/evidencia.jpeg" alt="Fotografía superior izquierda" class="foto-2">
-      <img src="fotos/mood.jpeg" alt="Fotografía superior derecha" class="foto-3">
+      <!-- Grupo de 3 fotografías derecha -->
+      <div class="col-derecha">
+        <div class="fila-superior">
+          <img src="fotos/evidencia.jpeg" alt="Fotografía superior izquierda" class="foto-2">
+          <img src="fotos/mood.jpeg" alt="Fotografía superior derecha" class="foto-3">
+        </div>
+        <div class="fila-inferior">
+          <img src="fotos/cuadros.jpeg" alt="Fotografía inferior horizontal" class="foto-4">
+        </div>
+      </div>
+    </section>
+
+    <!-- BOTÓN ENTRE EL COLLAGE Y LOS INTEGRANTES -->
+    <div class="cta-container">
+      <a href="https://itch.io" target="_blank" rel="noopener noreferrer" class="btn-museo">
+        Visita el museo
+      </a>
     </div>
-    <div class="fila-inferior">
-      <img src="fotos/cuadros.jpeg" alt="Fotografía inferior horizontal" class="foto-4">
-    </div>
-  </div>
-</section>
 
     <ul class="lista-integrantes">
       <li>Anarael Aceves</li>
