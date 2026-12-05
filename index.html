@@ -32,6 +32,9 @@
       padding: 20px;
     }
 
+    /* =========================================
+       ESTILOS DE COMPUTADORA (INTACTOS)
+       ========================================= */
     .infographic-canvas {
       position: relative;
       width: 100%;
@@ -105,22 +108,10 @@
       margin-bottom: 6px;
     }
 
-    .step-1 {
-      top: 15.16%;
-      left: 47.8%;
-    }
+    .step-1 { top: 15.16%; left: 47.8%; }
+    .step-2 { top: 27.1%; left: 28.5%; }
+    .step-3 { top: 38.39%; left: 42.5%; }
 
-    .step-2 {
-      top: 27.1%;
-      left: 28.5%;
-    }
-
-    .step-3 {
-      top: 38.39%;
-      left: 42.5%;
-    }
-
-    /* AJUSTES EN EL COLLAGE PARA ALARGAR HORIZONTALMENTE */
     .editorial-collage {
       position: absolute;
       top: 54%;
@@ -162,20 +153,10 @@
       height: 54%;
     }
 
-    .foto-2 {
-      height: 76%; 
-    }
+    .foto-2 { height: 76%; }
+    .foto-3 { height: 100%; }
+    .fila-inferior { width: 100%; height: 36%; }
 
-    .foto-3 {
-      height: 100%;
-    }
-
-    .fila-inferior {
-      width: 100%;
-      height: 36%;
-    }
-
-    /* ESTILO DEL BOTÓN INTEGRADO A LA ESTÉTICA */
     .cta-container {
       position: absolute;
       bottom: 4.8%;
@@ -228,6 +209,149 @@
       margin-left: clamp(12px, 2vw, 24px);
       color: var(--line-green);
     }
+
+    /* =========================================
+       ADAPTACIÓN PARA CELULARES (<= 768px)
+       ========================================= */
+    @media (max-width: 768px) {
+      body {
+        padding: 12px;
+        align-items: flex-start;
+      }
+
+      .infographic-canvas {
+        aspect-ratio: auto; /* Libera la altura fija */
+        display: flex;
+        flex-direction: column;
+        padding: 36px 24px;
+        gap: 28px;
+      }
+
+      /* Ocultamos el SVG gigante de escritorio que desordena en móvil */
+      .graphic-layer {
+        display: none;
+      }
+
+      /* Reseteamos posiciones absolutas */
+      .header,
+      .step,
+      .editorial-collage,
+      .cta-container,
+      .lista-integrantes {
+        position: static;
+        width: 100%;
+        left: auto;
+        top: auto;
+        bottom: auto;
+      }
+
+      /* Encabezado centrado con acento visual */
+      .header {
+        text-align: center;
+        padding-bottom: 16px;
+        border-bottom: 2px solid var(--line-green);
+      }
+
+      .header h1 {
+        font-size: 1.85rem;
+      }
+
+      .header p {
+        font-size: 0.95rem;
+        margin-top: 6px;
+      }
+
+      /* Pasos en línea de tiempo vertical limpia */
+      .step {
+        position: relative;
+        padding-left: 22px;
+        border-left: 2.5px solid var(--line-green);
+        gap: 14px;
+      }
+
+      /* Círculo rojo decorativo heredado del concepto original */
+      .step::before {
+        content: "";
+        position: absolute;
+        left: -9px;
+        top: 2px;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background-color: var(--circle-red);
+      }
+
+      .step-number {
+        font-size: 1.35rem;
+        color: var(--circle-red);
+      }
+
+      .step-content h2 {
+        font-size: 1.05rem;
+        margin-bottom: 6px;
+      }
+
+      .step-content p {
+        font-size: 0.9rem;
+        line-height: 1.55;
+      }
+
+      /* Collage reorganizado para pantalla vertical */
+      .editorial-collage {
+        aspect-ratio: auto;
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin-top: 4px;
+      }
+
+      .col-izquierda {
+        height: 240px;
+      }
+
+      .col-derecha {
+        padding: 0;
+        gap: 12px;
+      }
+
+      .fila-superior {
+        height: 160px;
+        gap: 12px;
+      }
+
+      .foto-2,
+      .foto-3 {
+        height: 100%;
+      }
+
+      .fila-inferior {
+        height: 170px;
+      }
+
+      /* Botón grande y fácil de tocar con el pulgar */
+      .cta-container {
+        margin-top: 8px;
+      }
+
+      .btn-museo {
+        width: 100%;
+        text-align: center;
+        font-size: 0.9rem;
+        padding: 14px 24px;
+      }
+
+      /* Integrantes apilados ordenadamente */
+      .lista-integrantes {
+        flex-direction: column;
+        gap: 6px;
+        font-size: 0.8rem;
+        padding-top: 12px;
+        border-top: 1px solid rgba(79, 19, 19, 0.25);
+      }
+
+      .lista-integrantes li:not(:last-child)::after {
+        display: none;
+      }
+    }
   </style>
 </head>
 <body>
@@ -261,23 +385,21 @@
       <div class="step-content">
         <h2>Concepto</h2>
         <p>
-        Museo inmersivo que explora el rojo como el primer color fundamental para la humanidad. Mediante espacios tridimensionales e instalaciones interactivas, el visitante descubre su evolución y significado, desde los primeros pigmentos de la tierra hasta su impacto en el arte, el poder y las emociones.
+          Museo inmersivo que explora el rojo como el primer color fundamental para la humanidad. Mediante espacios tridimensionales e instalaciones interactivas, el visitante descubre su evolución y significado, desde los primeros pigmentos de la tierra hasta su impacto en el arte, el poder y las emociones.
         </p>
       </div>
     </section>
 
-    <!-- PASO 02 -->
     <section class="step step-2">
       <div class="step-number">02</div>
       <div class="step-content">
         <h2>Recorrido Espacial</h2>
         <p>
-        El espacio virtual combina paredes curvas en espiral con obras suspendidas desde el techo y piezas centrales modeladas en 3D. Esta distribución conecta al espectador con la esencia primordial del rojo, logrando un recorrido fluido entre su origen y su impacto cultural.
+          El espacio virtual combina paredes curvas en espiral con obras suspendidas desde el techo y piezas centrales modeladas en 3D. Esta distribución conecta al espectador con la esencia primordial del rojo, logrando un recorrido fluido entre su origen y su impacto cultural.
         </p>
       </div>
     </section>
 
-    <!-- PASO 03 -->
     <section class="step step-3">
       <div class="step-number">03</div>
       <div class="step-content">
@@ -289,12 +411,10 @@
     </section>
 
     <section class="editorial-collage">
-      <!-- Fotografía grande izquierda -->
       <div class="col-izquierda">
         <img src="fotos/candelabro.jpeg" alt="Fotografía principal izquierda" class="foto-1">
       </div>
 
-      <!-- Grupo de 3 fotografías derecha -->
       <div class="col-derecha">
         <div class="fila-superior">
           <img src="fotos/top.jpeg" alt="Fotografía superior izquierda" class="foto-2">
@@ -306,7 +426,6 @@
       </div>
     </section>
 
-    <!-- BOTÓN ENTRE EL COLLAGE Y LOS INTEGRANTES -->
     <div class="cta-container">
       <a href="https://anaraelacevem.itch.io/hemma-digi-museo" target="_blank" rel="noopener noreferrer" class="btn-museo">
         Visita el museo
